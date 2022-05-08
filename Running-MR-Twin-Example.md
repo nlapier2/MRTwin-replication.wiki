@@ -4,13 +4,16 @@
 
 Note: Here SETTING is your chosen folder from the example directory and PATH is the path to you working directory
 
-**submit_gwas.sh:** Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
+**submit_gwas.sh:** 
+                        Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
 
-**submit_ld_prune.sh:** Change --bfile parameter to "PATH/plink_sims/files/SETTING/external/external.X".
+**submit_ld_prune.sh:**
+                        Change --bfile parameter to "PATH/plink_sims/files/SETTING/external/external.X".
 
                         Change --gwas_thresh to an adequate pruing threshold (i.e. Bonferroni correction: .05/50).
 
-**submit_mr_ext.sh:** Change trio_dir to "PATH/plink_sims/files/SETTING/"
+**submit_mr_ext.sh:** 
+                      Change trio_dir to "PATH/plink_sims/files/SETTING/"
 
                       Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
 
