@@ -6,43 +6,43 @@ Note: Here SETTING is your chosen folder from the example directory and PATH is 
 
 **submit_gwas.sh:** 
 
-                        Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
+* Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
 
 **submit_ld_prune.sh:**
 
-                        Change --bfile parameter to "PATH/plink_sims/files/SETTING/external/external.X".
+* Change --bfile parameter to "PATH/plink_sims/files/SETTING/external/external.X".
 
-                        Change --gwas_thresh to an adequate pruing threshold (i.e. Bonferroni correction: .05/50).
+* Change --gwas_thresh to an adequate pruing threshold (i.e. Bonferroni correction: .05/50).
 
 **submit_mr_ext.sh:** 
 
-                      Change trio_dir to "PATH/plink_sims/files/SETTING/"
+*Change trio_dir to "PATH/plink_sims/files/SETTING/"
 
-                      Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
+*Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
 
-                      Change parameters to make_mrtwin_infile.py call to match the names within the folders.
+*Change parameters to make_mrtwin_infile.py call to match the names within the folders.
 
 ### 2.Add expected files and directories to working directory:
 
 **Create directories:**
 
-            gwas/ with a subfolder gwas_combine_standard
+* gwas/ with a subfolder gwas_combine_standard
 
-            pruned/
+* pruned/
 
-            intermediate_ext/
+* intermediate_ext/
 
-            results_ext/
+* results_ext/
 
 **Create files:**
 
-            In working directory, create pheno.txt w/ two lines with the form: "outcome \n exposure"
+* In your working directory, create pheno.txt w/ two lines with the form: "outcome \n exposure"
 
-            In your main directory create prune_exposure.txt w/ one line with the form: "exposure"
+* In your working directory, create prune_exposure.txt w/ one line with the form: "exposure"
 
-            In your main directory create full_exposures.txt w/ one line with the form: "exposure"
+* In your working directory, create full_exposures.txt w/ one line with the form: "exposure"
 
-            In your main directory create full_outcomes.txt w/ one line with the form: "outcome"
+* In your working directory, create full_outcomes.txt w/ one line with the form: "outcome"
 
 ### 3. You're ready to run our method!
 
