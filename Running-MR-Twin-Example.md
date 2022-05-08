@@ -16,11 +16,11 @@ Note: Here SETTING is your chosen folder from the example directory and PATH is 
 
 **submit_mr_ext.sh:** 
 
-*Change trio_dir to "PATH/plink_sims/files/SETTING/"
+* Change trio_dir to "PATH/plink_sims/files/SETTING/"
 
-*Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
+* Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
 
-*Change parameters to make_mrtwin_infile.py call to match the names within the folders.
+* Change parameters to make_mrtwin_infile.py call to match the names within the folders.
 
 ### 2.Add expected files and directories to working directory:
 
