@@ -7,6 +7,7 @@ Note: Here SETTING is your chosen folder from the example directory and PATH is 
 **submit_gwas.sh:** 
 
 * Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
+* Remove --standardize-variance tag and change "--linear hide-covars" to "--linear allow-no-covars"
 
 **submit_ld_prune.sh:**
 
