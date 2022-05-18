@@ -2,51 +2,27 @@
 
 ### 1.After selecting a setting, you will need to edit the pipeline(located within plink_sims/clean):
 
-**submit_gwas.sh:** 
+There are three main files that drive this example and each must be edited
 
-* Change paths for dircp to "PATH/plink_sims/files/SETTING/external" and bfile to "PATH/plink_sims/files/SETTING/external/external.X"
-* Remove --standardize-variance tag and change "--linear hide-covars" to "--linear allow-no-covars"
+**submit_gwas.sh:**: 
 
-**submit_ld_prune.sh:**
+* Change "path" to be you local path to a copy of the plink_sims/files directory
+* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect)
 
-* Change --bfile parameter to "PATH/plink_sims/files/SETTING/external/external.X".
+**submit_ld_prune.sh:** 
 
-* Change --gwas_thresh to an adequate pruing threshold (i.e. Bonferroni correction: .05/50).
+* Change "path" to be you local path to a copy of the plink_sims/files directory
+* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect). "setting" must match the setting used in the above scripts.
 
 **submit_mr_ext.sh:** 
 
-* Change trio_dir to "PATH/plink_sims/files/SETTING/"
+* Change "path" to be you local path to a copy of the plink_sims/files directory
+* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect). "setting" must match the setting used in the above scripts.
 
-* Change trio_dir to "PATH/plink_sims/files/SETTING/trios/" and --triofile to "${trio_dir}trios.txt"
+### 2. You're ready to run our method!
 
-* Change parameters to make_mrtwin_infile.py call to match the names within the folders.
+**1.** Schedule a job to run submit_gwas.sh. This will have plink run "gwas" on our example data. Two files will be produced in gwas/gwas_combine_standard named "exposure.gwas.PHENO1.glm.linear" and "outcome.gwas.PHENO1.glm.linear". Please rename these files to "exposure.gwas.pheno.glm.linear" and "outcome.gwas.pheno.glm.linear" respectively.
 
-### 2.Add expected files and directories to working directory:
+**2.** Run submit_ld_prune.sh. This will perform filtering and LD pruning on the instrumental variable. The pruned instrumental variable will outputted in the folder "pruned"
 
-**Create directories:**
-
-* gwas/ with a subfolder gwas_combine_standard
-
-* pruned/
-
-* intermediate_ext/
-
-* results_ext/
-
-**Create files:**
-
-* In your working directory, create pheno.txt w/ two lines with the form: "outcome \n exposure"
-
-* In your working directory, create prune_exposure.txt w/ one line with the form: "exposure"
-
-* In your working directory, create full_exposures.txt w/ one line with the form: "exposure"
-
-* In your working directory, create full_outcomes.txt w/ one line with the form: "outcome"
-
-### 3. You're ready to run our method!
-
-**1.** Run submit_gwas.sh. This will have plink run "gwas" on our example data. Two files will be produced in gwas/gwas_combine_standard names "exposure.gwas.PHENO1.glm.linear" and "outcome.gwas.PHENO1.glm.linear". Please rename these to "exposure.gwas.pheno.glm.linear" and "outcome.gwas.pheno.glm.linear"
-
-**2.** Run submit_ld_prune.sh. This will perform filtering and LD pruning on the instrumental variable. This will create two files in the folder "pruned"
-
-**3.** Run submit_mr_ext.sh. This will run mr_trio, IVW, EGGER, MEDIAN along with the Brumpton MR trio method. A text file with the results will be created within the folder "results_ext"
+**3.** Run submit_mr_ext.sh. This will run mr_trio and MR IVW. A results file will be created within the folder "results_ext"
