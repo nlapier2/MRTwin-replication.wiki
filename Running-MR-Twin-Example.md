@@ -1,8 +1,6 @@
-## Here we detail the process required to run MR Twin on the example data in the main directory.
+## Here we detail the process required to run MR Twin on the demo data
 
-### 1.After selecting a setting, you will need to edit the real_data_ukbb pipeline:
-
-Note: Here SETTING is your chosen folder from the example directory and PATH is the path to you working directory
+### 1.After selecting a setting, you will need to edit the pipeline(located within plink_sims/clean):
 
 **submit_gwas.sh:** 
 
