@@ -19,8 +19,8 @@ In the path [MRTwin-replication](https://github.com/nlapier2/MRTwin-replication)
 * outcome: outcome trait for the trios
 
 ## Folder description:
-ps 1 null: no population structure, null model (no causal effect)
+* ps 1 null: no population structure, null model (no causal effect)
 
-ps 2 null: 2 populations, null model (no causal effect)
+* ps 2 null: 2 populations, null model (no causal effect)
 
-ps 2 alter: 2 populations, Exposure has the causal effect to Outcome
+* ps 2 alter: 2 populations, Exposure has the causal effect to Outcome
