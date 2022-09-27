@@ -1,4 +1,7 @@
 Data Description:
+
+In the path [MRTwin-replication](https://github.com/nlapier2/MRTwin-replication)/examples, you will find the following example datasets
+
 external.X: genotype information for external population
 
 trio.child: genotype information for trio-child
