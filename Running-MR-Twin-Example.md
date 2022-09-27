@@ -1,28 +1,41 @@
-## Here we detail the process required to run MR Twin on the demo data
+Here we detail the process required to run MR-Twin on the demo data.
 
-### 1.After selecting a setting, you will need to edit the pipeline(located within demo/clean):
+### Simple Example
 
-There are three main files that drive this example and each must be edited
+In the simple/ directory, there are five files representing inputs to MR-Twin. These contain the external effect sizes (betas) and standard errors and the parents of the parents and children in the trios.
 
-**submit_gwas.sh:**: 
+To run MR Twin on this data, simply run the following from the demo/ directory:
 
-* Change "path" to your local path to a copy of the demo/files directory
-* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect)
+```python scripts/run_mrtwin_real_data.py --basename simple/exposure---outcome```
 
-**submit_ld_prune.sh:** 
+or
 
-* Change "path" to be your local path to a copy of the demo/files directory
-* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect). "setting" must match the setting used in the above scripts.
+```./run_simple.sh```
 
-**submit_mr_ext.sh:** 
+You may need to change the permissions on the bash script to run it. You may wish to examine the input files and the script in the line above to see how you'll need to format your data and pass it into MR-Twin.
 
-* Change "path" to be your local path to a copy of the demo/files directory
-* Change "setting" to the one of ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect). "setting" must match the setting used in the above scripts.
+### Full Example
 
-### 2. You're ready to run our method!
+In order to provide an example of how to run a GWAS and generate input files for MR-Twin based on Plink files, we have another demo called full_example/. In full_example/files/, there are example files for external and trio data under three different settings: ps_1_null(No population structure, no causal effect), ps_2_null(Population structure, no causal effect), ps_2_alter(Population structure, causal effect). To run the full example, which requires Plink, run the following from the demo/ directory:
 
-**1.** Schedule a job to run submit_gwas.sh. This will have plink run "gwas" on our example data. Two files will be produced in gwas/gwas_combine_standard named "exposure.gwas.PHENO1.glm.linear" and "outcome.gwas.PHENO1.glm.linear". Please rename these files to "exposure.gwas.pheno.glm.linear" and "outcome.gwas.pheno.glm.linear" respectively.
+```./run_full_example.sh```
 
-**2.** Run submit_ld_prune.sh. This will perform filtering and LD pruning on the instrumental variable. The pruned instrumental variable will outputted in the folder "pruned"
+Briefly, given some simulated external genotypes, trio genotypes, and phenotypes that we provide, the pipeline runs a GWAS via Plink linear regression, LD prunes the results, gathers the significant variants, prepares the MR-Twin input files, and runs MR-Twin.
 
-**3.** Run submit_mr_ext.sh. This will run mr_trio and MR IVW. A results file will be created within the folder "results_ext". Feel free to compare your results to our example results in the "demo/results" folder.
+You can change the setting tested in the script above at the indicated line. You may wish to examine the pipeline and its scripts to get a sense of the workflow.
+
+### Expected Results
+
+For the simple example or ps_2_null in the full example (which are the same thing), your results should be similar to:
+
+```{'MR Estimate': '6.04e-01', 'MR std. error': '1.12e-01', 'MR t-statistic': '5.41e+00', 'MR p-value': '1.57e-04', 'MR Twin p-value': '4.55e-01'}```
+
+For ps_1_null in the full example, your results should be similar to:
+
+```{'MR Estimate': '1.24e-01', 'MR std. error': '9.69e-02', 'MR t-statistic': '1.28e+00', 'MR p-value': '2.25e-01', 'MR Twin p-value': '6.24e-01'}```
+
+For ps_2_alter in the full example, your results should be similar to:
+
+```{'MR Estimate': '8.19e-01', 'MR std. error': '1.35e-01', 'MR t-statistic': '6.08e+00', 'MR p-value': '3.90e-05', 'MR Twin p-value': '9.90e-03'}```
+
+MR Estimate, MR std. error, MR t-statistic, and MR p-value are all results from running standard MR-IVW on the external betas and standard errors. These results reflect that neither method generates a false positive when there is one population i.e. no population structure (ps_1_null), MR-IVW generates a false positive when there are two populations in a null setting (ps_2_null), and both methods generate a true positive in the alternate setting i.e. true nonzero causal effect (ps_2_alter).
